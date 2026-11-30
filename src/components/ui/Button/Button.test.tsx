@@ -20,4 +20,17 @@ describe("Button component", () => {
     const btn = screen.getByRole("button", { name: /disabled button/i });
     expect(btn).toBeDisabled();
   });
+
+  it("renders icon, variant, size and custom type", () => {
+    render(
+      <Button variant="danger" size="lg" type="submit" icon={<span data-testid="btn-icon" />}>
+        Delete
+      </Button>
+    );
+    const btn = screen.getByRole("button", { name: /delete/i });
+    expect(btn).toHaveAttribute("type", "submit");
+    expect(btn.className).toMatch(/danger/);
+    expect(btn.className).toMatch(/lg/);
+    expect(screen.getByTestId("btn-icon")).toBeInTheDocument();
+  });
 });

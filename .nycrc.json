@@ -1,0 +1,9 @@
+{
+  "include": ["src/components/**/*.tsx", "src/features/**/*.tsx", "src/pages/**/*.tsx"],
+  "exclude": ["src/**/*.test.tsx"],
+  "extension": [".ts", ".tsx"],
+  "report-dir": "coverage/cypress",
+  "temp-dir": ".nyc_output",
+  "reporter": ["text", "text-summary", "html", "lcov", "json-summary"],
+  "skip-empty": true
+}
