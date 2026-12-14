@@ -5,5 +5,5 @@ coverage
 *.log
 pnpm-lock.yaml
 package-lock.json
-cypress/screenshots
-cypress/videos
+frontend/cypress/screenshots
+frontend/cypress/videos

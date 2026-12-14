@@ -1,9 +1,19 @@
-import { defineConfig, Plugin } from "vite";
-import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import path from "node:path";
 import fs from "node:fs";
 
-function mockarooPlugin(): Plugin {
+/** Папка з мок-даними Mockaroo (backend/mockaroo/mock-data). */
+const DATA_DIR = path.resolve(import.meta.dirname, "./mockaroo/mock-data");
+
+function readJson<T = unknown>(file: string): T {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, file), "utf-8")) as T;
+}
+
+/**
+ * Мок-бекенд SubTrack: обробляє запити /api/* у dev-сервері Vite
+ * і віддає дані з backend/mockaroo/mock-data.
+ */
+export function mockarooPlugin(): Plugin {
   return {
     name: "vite-plugin-mockaroo-api",
     configureServer(server) {
@@ -39,22 +49,16 @@ function mockarooPlugin(): Plugin {
         }
 
         if (pathname === "/api/subscriptions" && method === "GET") {
-          const filePath = path.resolve(
-            import.meta.dirname,
-            "./mockaroo/mock-data/subscriptions.json"
-          );
-          let data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+          let data = readJson<{ name?: string; category?: string }[]>("subscriptions.json");
           const category = url.searchParams.get("category");
           const search = url.searchParams.get("search")?.toLowerCase();
 
           if (category && category !== "all") {
-            data = data.filter(
-              (s: { category?: string }) => s.category?.toLowerCase() === category.toLowerCase()
-            );
+            data = data.filter((s) => s.category?.toLowerCase() === category.toLowerCase());
           }
           if (search) {
             data = data.filter(
-              (s: { name?: string; category?: string }) =>
+              (s) =>
                 s.name?.toLowerCase().includes(search) || s.category?.toLowerCase().includes(search)
             );
           }
@@ -65,16 +69,13 @@ function mockarooPlugin(): Plugin {
         }
 
         if (pathname === "/api/settings" && method === "GET") {
-          const filePath = path.resolve(import.meta.dirname, "./mockaroo/mock-data/settings.json");
-          const data = fs.readFileSync(filePath, "utf-8");
           res.statusCode = 200;
-          res.end(data);
+          res.end(JSON.stringify(readJson("settings.json"), null, 2));
           return;
         }
 
         if (pathname === "/api/auth/me" && method === "GET") {
-          const filePath = path.resolve(import.meta.dirname, "./mockaroo/mock-data/users.json");
-          const users = JSON.parse(fs.readFileSync(filePath, "utf-8"));
+          const users = readJson<unknown[]>("users.json");
           res.statusCode = 200;
           res.end(JSON.stringify(users[0], null, 2));
           return;
@@ -85,16 +86,3 @@ function mockarooPlugin(): Plugin {
     },
   };
 }
-
-export default defineConfig({
-  plugins: [react(), mockarooPlugin()],
-  resolve: {
-    alias: {
-      "@": path.resolve(import.meta.dirname, "./src"),
-    },
-  },
-  server: {
-    port: 3000,
-    open: true,
-  },
-});

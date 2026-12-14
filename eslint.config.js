@@ -8,7 +8,13 @@ import prettier from "eslint-config-prettier";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", "coverage/**", "cypress/**", "cypress.config.ts"],
+    ignores: [
+      "**/dist/**",
+      "node_modules/**",
+      "**/coverage/**",
+      "frontend/cypress/**",
+      "frontend/cypress.config.ts",
+    ],
   },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],

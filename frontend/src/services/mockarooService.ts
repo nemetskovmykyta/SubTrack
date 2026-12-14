@@ -1,7 +1,7 @@
 import { Subscription, UserProfile, UserSettings } from "../types";
-import seedSubscriptions from "../../mockaroo/mock-data/subscriptions.json";
-import seedUsers from "../../mockaroo/mock-data/users.json";
-import seedSettings from "../../mockaroo/mock-data/settings.json";
+import seedSubscriptions from "../../../backend/mockaroo/mock-data/subscriptions.json";
+import seedUsers from "../../../backend/mockaroo/mock-data/users.json";
+import seedSettings from "../../../backend/mockaroo/mock-data/settings.json";
 
 export interface MockarooConfig {
   provider: string;

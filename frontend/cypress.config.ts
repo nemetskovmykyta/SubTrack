@@ -19,6 +19,7 @@ export default defineConfig({
       viteConfig: {
         plugins: [
           istanbul({
+            cwd: import.meta.dirname,
             include: "src/*",
             exclude: ["node_modules", "cypress", "src/**/*.test.{ts,tsx}"],
             extension: [".ts", ".tsx"],
